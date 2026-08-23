@@ -1,0 +1,84 @@
+{
+  "id": "RetinalDetachment",
+  "label": "Retinal Detachment",
+  "input": {
+    "history": {
+      "age": 45,
+      "sex": "male",
+      "onset": "sudden",
+      "duration": "hours",
+      "pattern": "progressive",
+      "systemicSymptoms": [
+        "none"
+      ],
+      "painCharacter": "painless",
+      "laterality": "monocular",
+      "severity": "severe",
+      "phenomena": [
+        "floaters",
+        "flashes"
+      ],
+      "neuroScreen": "no"
+    },
+    "exam": {
+      "va": "noImprovementPinhole",
+      "colorVision": "normal",
+      "corneaClarity": "clear",
+      "acDepthCells": "normalQuiet",
+      "lens": [
+        "negative"
+      ],
+      "macula": "normal",
+      "opticNerve": "normal",
+      "rapd": "negative",
+      "fundusGeneral": [
+        "rdSigns"
+      ]
+    },
+    "pattern": {},
+    "redFlags": {
+      "progressiveCurtain": true
+    },
+    "symptomFlags": {},
+    "investigationsChecked": {}
+  },
+  "confirmDiagnosisId": "retinalDetachment",
+  "expected": {
+    "recognizedPatternIds": [
+      "acutePainlessMonocular"
+    ],
+    "topLocalizationCategory": "retina-vascular",
+    "topFamilyId": "retinaVascularFamily",
+    "topDifferentialId": "retinalDetachment",
+    "topDifferentialState": "highlyCompatible",
+    "top4DifferentialIdSet": [
+      "crao",
+      "crvo",
+      "retinalDetachment",
+      "vitreousHemorrhage"
+    ],
+    "nextQuestionId": null,
+    "nextQuestionDiscriminatesCount": 0,
+    "triggeredInvestigationIds": [
+      "bscan"
+    ],
+    "topYieldInvestigationId": "bscan",
+    "dangerousAlternativesActiveLabelsEn": [],
+    "confirmationStatus": "probable",
+    "managementUrgency": "emergency",
+    "managementPriorityTier": "life-threatening",
+    "stoppingReasonHasQuestion": false,
+    "qualityMetrics": {
+      "localizationConfidence": "high",
+      "patternConfidence": "high",
+      "differentialQuality": "good",
+      "dangerousExcludedCount": 9,
+      "questionsAsked": 0,
+      "questionsAvailable": 23,
+      "stoppingReason": {
+        "ar": "لا يوجد سؤال إضافي يميّز التشخيصات النشِطة الحالية",
+        "en": "No further question would discriminate the current active diagnoses"
+      }
+    }
+  }
+}

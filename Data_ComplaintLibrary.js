@@ -1,0 +1,288 @@
+/**
+ * complaintLibraryData.js — Clinic Flow Complaint Library
+ * --------------------------------------------------------------------
+ * Consolidates the full ophthalmic complaint taxonomy (~100 granular
+ * symptom terms) into 21 non-redundant clinical entry points. Each entry
+ * lists its `synonyms` — the finer-grained terms it absorbs — so nothing
+ * from the original master list is lost, it's just routed to the right
+ * entry point instead of creating near-duplicate cards.
+ *
+ * Consolidation decisions (so the merges are traceable, not silent):
+ * - "Decreased vision", "Poor distance/near vision", "Difficulty reading",
+ *   "Fluctuating vision" → folded into blurredVision (same triage path).
+ * - "Curtain over vision", "Amaurosis fugax" → folded into suddenVisionLoss
+ *   (both are sudden-onset, both route toward the same urgent workup).
+ * - "Discharge" (purulent/mucoid/bloody) → folded into redEye (discharge
+ *   character is a branch within the red-eye workup, not a separate entry).
+ *   Watery discharge specifically stays distinct under tearingEpiphora
+ *   since epiphora has a different mechanism (drainage, not inflammation).
+ *   "Dry eye" is a full sibling, since discharge and dryness are opposite
+ *   ends of the tear-film problem, not the same complaint.
+ * - Eyelid category (swelling, ptosis, twitching, mass, pain, trichiasis)
+ *   consolidated into ONE eyelidProblems entry — they share the same
+ *   first triage question ("acute painful" vs "chronic painless").
+ * - "Photophobia" and "Halos" kept as their OWN thin entries (not folded
+ *   into red eye/pain) because a doctor scanning a complaint list types
+ *   the symptom the patient said, not the eventual diagnosis category —
+ *   both re-point into the same differentials as eye pain/red eye anyway.
+ * - "Lost glasses" / "frequent Rx change" are administrative, not clinical
+ *   presentations — deliberately dropped, not a complaint needing red flags.
+ */
+
+export const COMPLAINT_LIBRARY = [
+  {
+    key: 'blurredVision',
+    title: 'ضعف/تشوش الرؤية (تدريجي)',
+    synonyms: ['Blurred vision', 'Decreased vision', 'Fluctuating vision', 'Poor distance vision', 'Poor near vision', 'Difficulty reading', 'Night blindness (Nyctalopia)', 'Day blindness (Hemeralopia)'],
+    linkedComplaintKey: 'blurredGradual',
+    history: ['بداية تدريجية على مدى كم؟ (أسابيع/أشهر/سنوات)', 'أحادي أم ثنائي الجانب؟', 'أفضل بالبعيد أم بالقريب؟', 'تاريخ سكري أو ضغط دم؟', 'تقلّب بالرؤية مع الوقت باليوم؟ (يوحي بتذبذب سكر الدم أو جفاف)'],
+    redFlags: ['فقدان مفاجئ رغم وصفه كـ"تدريجي" من المريض — أعيدي التصنيف لمسار الفقدان المفاجئ', 'ألم مصاحب — يغيّر المسار بالكامل', 'صداع صدغي عند مريض فوق 50 (اشتباه GCA)'],
+    requiredExam: ['حدة الإبصار مع وبدون Pinhole', 'فحص العدسة بالمصباح الشقي', 'قاع العين الموسّع', 'ضغط العين'],
+    differentials: ['خطأ انكساري غير مصحح', 'إعتام عدسة (Cataract)', 'اعتلال شبكية سكري / وذمة بقعية', 'الضمور البقعي (AMD) — خاصة إن وُجد تشوه مصاحب'],
+    investigations: ['OCT بقعي إن اشتُبه بمرض شبكي', 'HbA1c إن لم يكن موثقاً حديثاً', 'فحص انكساري كامل'],
+    initialTreatment: ['تصحيح انكساري إن كان هو السبب', 'إحالة جراحة ساد حسب الأثر الوظيفي', 'ضبط السكري بالتنسيق مع الطبيب المعالج إن كان اعتلال شبكية'],
+  },
+  {
+    key: 'suddenVisionLoss',
+    title: 'فقدان الرؤية المفاجئ',
+    synonyms: ['Sudden vision loss', 'Curtain over vision', 'Transient vision loss (Amaurosis fugax)', 'Visual field defect (sudden)'],
+    linkedComplaintKey: 'suddenLoss',
+    history: ['مؤلم أم غير مؤلم؟ (يفصل بين مسارين مختلفين تماماً)', 'مدة الفقدان — دقائق (عابر) أم مستمر؟', 'ستارة تتقدم من جهة معينة؟', 'عوامل خطر وعائية (تدخين، سكري، ضغط، رجفان أذيني)؟', 'صداع صدغي أو ألم بالمضغ؟ (فوق 50 سنة → استبعدي GCA)'],
+    redFlags: ['أي فقدان مفاجئ غير مؤلم = طوارئ حتى يثبت العكس', 'RAPD إيجابي', 'صداع صدغي + عمر >50 = اشتباه GCA يستدعي ستيرويد فوري', 'فقدان عابر متكرر (amaurosis fugax) = ينذر بسكتة دماغية وشيكة'],
+    requiredExam: ['حدة الإبصار', 'اختبار RAPD (الضوء المتأرجح)', 'قاع العين الموسّع فوراً', 'ضغط العين', 'جس الشريان الصدغي إن اشتُبه GCA'],
+    differentials: ['انفصال الشبكية', 'انسداد الشريان أو الوريد الشبكي المركزي (CRAO/CRVO)', 'التهاب العصب البصري', 'التهاب الشرايين الصدغي (GCA)', 'نزيف زجاجي أو تحت الشبكية'],
+    investigations: ['ESR + CRP فوراً إن اشتُبه GCA', 'B-scan إن حُجبت الرؤية للقاع', 'تقييم قلبي وعائي عاجل (مصدر الصمة)'],
+    initialTreatment: ['⚠️ راجعي بروتوكولات الطوارئ ذات الصلة (CRAO / انفصال الشبكية) مباشرة — هذي الشكوى تحتاج تفعيل مسار طوارئ، ليس وصفة روتينية'],
+  },
+  {
+    key: 'redEye',
+    title: 'العين الحمراء / الإفرازات',
+    synonyms: ['Red eye', 'Sectoral redness', 'Diffuse redness', 'Recurrent redness', 'Purulent discharge', 'Mucoid discharge', 'Bloody tears'],
+    linkedComplaintKey: 'redEye',
+    history: ['ألم أم فقط احمرار وحكة؟', 'نوع الإفراز؟ (مائي/مخاطي/قيحي)', 'أحادي أم انتقل للعين الأخرى؟', 'تلامس مع شخص مصاب أو استخدام عدسات لاصقة؟', 'نوبات سابقة مشابهة؟'],
+    redFlags: ['ألم شديد + هالات + غثيان = اشتباه AACG', 'احمرار قطاعي عميق لا يتلاشى بفينيل إيفرين = اشتباه Scleritis', 'تأثر بالرؤية مع الاحمرار'],
+    requiredExam: ['حدة الإبصار', 'فحص نوع وموقع الاحمرار (منتشر/قطاعي/محيط القرنية)', 'فلوريسين لاستبعاد إصابة قرنية', 'ضغط العين إن اشتُبه AACG'],
+    differentials: ['التهاب ملتحمة (بكتيري/فيروسي/تحسسي)', 'التهاب قرنية أو قرحة', 'انسداد الزاوية الحاد', 'التهاب فوق الصلبة أو الصلبة', 'التهاب القزحية الأمامي'],
+    investigations: ['مسحة للزرع إن كانت الحالة شديدة أو مقاومة أو عند الرضّع'],
+    initialTreatment: ['حسب التشخيص — راجعي مكتبة الوصفات (Bacterial/Allergic/Viral Conjunctivitis)', 'أي اشتباه AACG أو Scleritis → افتحي البروتوكول/الوصفة المخصصة فوراً'],
+  },
+  {
+    key: 'eyePain',
+    title: 'ألم العين / الصداع المرتبط بالعين',
+    synonyms: ['Eye pain', 'Pain on eye movement', 'Headache', 'Brow ache', 'Orbital pain'],
+    linkedComplaintKey: 'eyePain',
+    history: ['يزداد بحركة العين؟ (يوجّه نحو التهاب العصب البصري)', 'صداع صدغي مصاحب + عمر فوق 50؟', 'مرتبط بالعدسات اللاصقة؟', 'سطحي (وخز) أم عميق؟'],
+    redFlags: ['ألم يزداد بحركة العين + شاب + فقدان رؤية ألوان = التهاب عصب بصري', 'صداع صدغي + مضغ مؤلم + عمر >50 = GCA', 'ألم عميق يوقظ من النوم = Scleritis'],
+    requiredExam: ['حدة الإبصار ورؤية الألوان', 'فلوريسين', 'ضغط العين', 'فحص حركة العين إن اشتُبه بسبب عصبي'],
+    differentials: ['التهاب العصب البصري', 'سحجة قرنية / جسم غريب', 'التهاب الصلبة', 'انسداد الزاوية الحاد', 'جفاف العين (ألم خفيف مزمن)'],
+    investigations: ['MRI دماغ/مدار إن اشتُبه التهاب عصب بصري', 'تحاليل مناعية إن اشتُبه Scleritis'],
+    initialTreatment: ['راجعي مكتبة الوصفات حسب التشخيص المحدد'],
+  },
+  {
+    key: 'itchyEye',
+    title: 'الحكة',
+    synonyms: ['Itching', 'Irritation'],
+    linkedComplaintKey: 'itchyEye',
+    history: ['موسمي متكرر؟', 'تاريخ حساسية أو ربو أو إكزيما؟', 'مرتبط بعدسات لاصقة؟', 'شدة الحكة عند طفل؟ (اشتباه Vernal)'],
+    redFlags: ['حكة شديدة جداً عند طفل مع حليمات كبيرة = Vernal keratoconjunctivitis — راقبي القرنية'],
+    requiredExam: ['قلب الجفن العلوي للبحث عن حليمات', 'فحص القرنية بالفلوريسين إن كانت الحكة شديدة'],
+    differentials: ['التهاب ملتحمة تحسسي موسمي', 'التهاب ملتحمة ربيعي (Vernal)', 'التهاب ملتحمة حليمي عملاق (GPC) من العدسات اللاصقة'],
+    investigations: [],
+    initialTreatment: ['راجعي وصفة Allergic Conjunctivitis بمكتبة الوصفات'],
+  },
+  {
+    key: 'tearingEpiphora',
+    title: 'الدماع الزائد (Epiphora)',
+    synonyms: ['Tearing (Epiphora)', 'Watery discharge'],
+    linkedComplaintKey: 'wateryEye',
+    history: ['العمر؟ (رضيع = خلقي غالباً)', 'دماع مستمر أم متقطع؟', 'ارتجاع صديدي عند الضغط على كيس الدمع؟', 'احمرار وتورم مؤلم بالزاوية الداخلية؟'],
+    redFlags: ['تورم واحمرار مؤلم بمنطقة كيس الدمع = التهاب كيس الدمع (Dacryocystitis) — قد يحتاج مضاد حيوي فموي عاجل'],
+    requiredExam: ['فحص موضع الجفون (Entropion/Ectropion)', 'الضغط على كيس الدمع لملاحظة الارتجاع', 'فحص فتحتي القناة الدمعية'],
+    differentials: ['انسداد القناة الدمعية الخلقي (عند الرضّع)', 'انسداد القناة الدمعية المكتسب', 'التهاب كيس الدمع', 'Entropion/Ectropion يسبب دماع انعكاسي'],
+    investigations: ['تصوير القناة الدمعية (DCG) إن استمر الانسداد بعد عمر سنة'],
+    initialTreatment: ['راجعي وصفة/مسار Watery Eye بمكتبة الوصفات ومسار العيادة'],
+  },
+  {
+    key: 'dryEye',
+    title: 'جفاف العين',
+    synonyms: ['Dry eye', 'Burning', 'Grittiness'],
+    linkedComplaintKey: null,
+    history: ['وقت شاشات طويل؟', 'أدوية جهازية (مضادات هيستامين، مدرات، مضادات اكتئاب)؟', 'مرض مناعي معروف (Sjögren)؟', 'جراحة عين سابقة (ليزك، ساد)؟'],
+    redFlags: ['جفاف شديد جداً مع تصبغ قرني واسع أو تقرحات = يحتاج علاجاً أقوى من الدمعة الصناعية فقط'],
+    requiredExam: ['وقت تفكك الفيلم الدمعي (TBUT)', 'تصبغ فلوريسين/ليسامين أخضر', 'فحص حافة الجفن لالتهاب الغدد الميبومية'],
+    differentials: ['جفاف تبخّري (التهاب غدد ميبوميان — الأشيع)', 'جفاف بنقص الإفراز المائي (Sjögren)', 'خلل بإغلاق الجفن (lagophthalmos)'],
+    investigations: ['اختبار شيرمر إن اشتُبه بنقص إفراز شديد'],
+    initialTreatment: ['راجعي وصفة Dry Eye Disease بمكتبة الوصفات'],
+  },
+  {
+    key: 'foreignBodySensation',
+    title: 'الإحساس بجسم غريب',
+    synonyms: ['Foreign body sensation'],
+    linkedComplaintKey: null,
+    history: ['بداية الإحساس مرتبطة بحدث محدد (رياح، غبار، عمل يدوي)؟', 'يستخدم عدسات لاصقة؟', 'تحسّن أو ثبات الإحساس؟'],
+    redFlags: ['ألم شديد مفاجئ بعد نشاط بمواد نباتية = خطر عدوى فطرية أعلى'],
+    requiredExam: ['قلب الجفن العلوي للبحث عن جسم غريب مختبئ', 'فلوريسين لتحديد أي سحجة'],
+    differentials: ['جسم غريب سطحي', 'سحجة قرنية', 'جفاف العين', 'التهاب حافة الجفن'],
+    investigations: [],
+    initialTreatment: ['راجعي وصفة Corneal Abrasion / Foreign Body إن وُجدت سحجة أو جسم غريب'],
+  },
+  {
+    key: 'floatersFlashes',
+    title: 'العوائم والومضات',
+    synonyms: ['Floaters', 'Flashes (Photopsia)', 'New floaters (PVD / Retinal tear)'],
+    linkedComplaintKey: 'flashesFloaters',
+    history: ['بداية مفاجئة وكثيفة أم قديمة ومستقرة؟', 'ومضات مصاحبة؟', 'أي جزء من مجال الرؤية تبدأ الستارة منه إن وُجدت؟'],
+    redFlags: ['عوائم مفاجئة كثيفة + ومضات = اشتباه انفصال/تمزق شبكية حتى يثبت العكس'],
+    requiredExam: ['فحص قاع موسّع كامل مع scleral depression للبحث عن تمزقات حوفية'],
+    differentials: ['انفصال زجاجي خلفي طبيعي (PVD)', 'تمزق أو انفصال شبكية', 'نزيف زجاجي (خاصة عند مريض سكري)'],
+    investigations: ['B-scan إن حُجبت الرؤية للقاع'],
+    initialTreatment: ['راجعي بروتوكول انفصال الشبكية إن وُجد تمزق أو انفصال'],
+  },
+  {
+    key: 'photophobia',
+    title: 'رهاب الضوء (Photophobia)',
+    synonyms: ['Photophobia'],
+    linkedComplaintKey: null,
+    history: ['مصاحب لألم أو احمرار؟', 'صداع مصاحب (شقيقة)؟', 'رض حديث بالعين؟'],
+    redFlags: ['رهاب ضوء شديد + ألم + احمرار = فكري بالتهاب القزحية أو التهاب قرنية قبل افتراض شقيقة'],
+    requiredExam: ['فحص القزحية والحجرة الأمامية بالمصباح الشقي', 'فلوريسين'],
+    differentials: ['التهاب القزحية الأمامي', 'سحجة أو التهاب قرنية', 'انسداد الزاوية الحاد', 'شقيقة (بدون علامات موضعية بالعين)'],
+    investigations: [],
+    initialTreatment: ['علاج السبب الكامن — راجعي وصفة Anterior Uveitis إن كان هذا التشخيص'],
+  },
+  {
+    key: 'diplopia',
+    title: 'ازدواج الرؤية والحول',
+    synonyms: ['Diplopia', 'Squint', 'Eye deviation', 'Restricted eye movement'],
+    linkedComplaintKey: 'diplopia',
+    history: ['يختفي بإغلاق عين واحدة؟ (أحادي = بصري، ثنائي = عصبي/عضلي)', 'مصاحب لتدلي جفن أو اتساع حدقة؟', 'بداية مفاجئة أم تدريجية؟', 'تاريخ سكري أو ضغط دم؟'],
+    redFlags: ['ازدواج + تدلي جفن + اتساع حدقة = اشتباه شلل عصب ثالث مع إصابة حدقة → استبعدي تمدد وعائي عاجلاً'],
+    requiredExam: ['فحص حركة العين بكل الاتجاهات', 'فحص الحدقة وتفاعلها', 'فحص الجفن (ptosis)'],
+    differentials: ['شلل عصب قحفي (III/IV/VI)', 'اعتلال عضلات العين الدرقي (TED)', 'الوهن العضلي الوبيل', 'كسر بقاع الحجاج'],
+    investigations: ['CT/MR angiography عاجل إن كانت الحدقة مصابة مع شلل العصب الثالث', 'سكر الدم وضغط الدم إن كانت الحدقة سليمة (غالباً وعائي)'],
+    initialTreatment: ['حسب السبب — الحالات مع إصابة حدقة تحتاج إحالة عصبية/جراحية فورية'],
+  },
+  {
+    key: 'halosAroundLights',
+    title: 'الهالات حول الأضواء',
+    synonyms: ['Halos around lights', 'Colored halos (Acute glaucoma)'],
+    linkedComplaintKey: null,
+    history: ['مصاحب لألم وصداع وغثيان؟', 'يستخدم عدسات لاصقة؟', 'تدريجي (يوحي بساد مبكر) أم مفاجئ؟'],
+    redFlags: ['هالات + ألم شديد + غثيان = اشتباه AACG — طوارئ فورية'],
+    requiredExam: ['ضغط العين فوراً', 'فحص القرنية لوذمة', 'فحص الحدقة'],
+    differentials: ['انسداد الزاوية الحاد', 'وذمة قرنية', 'إعتام عدسة مبكر', 'عدسات لاصقة غير مناسبة'],
+    investigations: [],
+    initialTreatment: ['أي اشتباه AACG → افتحي بروتوكول الطوارئ فوراً'],
+  },
+  {
+    key: 'eyelidProblems',
+    title: 'مشاكل الجفون',
+    synonyms: ['Lid swelling', 'Ptosis', 'Lid twitching', 'Lid mass', 'Eyelid pain', 'Difficulty opening eye', 'Eyelashes rubbing (Trichiasis)'],
+    linkedComplaintKey: null,
+    history: ['بداية حادة ومؤلمة أم مزمنة غير مؤلمة؟', 'حمى أو أعراض جهازية؟ (يوجّه لالتهاب نسيج خلوي)', 'تدلي الجفن مصاحب لازدواج أو اتساع حدقة؟', 'كتلة تكبر تدريجياً؟'],
+    redFlags: ['تورم مؤلم + حمى + محدودية حركة العين = التهاب نسيج خلوي حجاجي (طوارئ)', 'تدلي جفن مفاجئ + اتساع حدقة = شلل عصب ثالث', 'كتلة جفن تنزف أو تتقرح ولا تشفى = استبعدي ورم خبيث'],
+    requiredExam: ['فحص حركة العين وحدة الإبصار إن اشتُبه امتداد حجاجي', 'قلب الجفن للبحث عن شحاذ/برد داخلي', 'درجة الحرارة إن اشتُبه عدوى'],
+    differentials: ['شحاذ (Hordeolum) / برد الجفن (Chalazion)', 'التهاب نسيج خلوي حاجز أو حجاجي', 'تدلي جفن (عمري، عصبي، أو وهن عضلي)', 'ورم جفن حميد أو خبيث'],
+    investigations: ['CT/MRI حجاجي إن اشتُبه امتداد خلف الحاجز'],
+    initialTreatment: ['كمادات دافئة للشحاذ/البرد البسيط', 'مضاد حيوي فموي عاجل + إحالة إن اشتُبه امتداد حجاجي'],
+  },
+  {
+    key: 'orbitalProblems',
+    title: 'مشاكل المحجر (جحوظ / غور العين)',
+    synonyms: ['Proptosis', 'Enophthalmos', 'Orbital swelling'],
+    linkedComplaintKey: null,
+    history: ['أحادي أم ثنائي الجانب؟ (ثنائي يوجّه لمرض الغدة الدرقية)', 'تاريخ مرض بالغدة الدرقية؟', 'رض حديث؟ (يوجّه لكسر الحجاج/غور العين)', 'ألم أو حمى مصاحبة؟'],
+    redFlags: ['جحوظ + ألم + حمى = التهاب نسيج خلوي حجاجي', 'جحوظ نابض مع صوت بالعين = ناسور سباتي كهفي', 'جحوظ مع تقرح قرني من عدم إغلاق الجفن (exposure keratopathy)'],
+    requiredExam: ['قياس درجة الجحوظ (Hertel)', 'فحص حركة العين', 'فحص إغلاق الجفن الكامل'],
+    differentials: ['اعتلال عضلات العين الدرقي (TED)', 'ورم أو كتلة حجاجية', 'التهاب نسيج خلوي حجاجي', 'كسر حجاجي (غور العين)'],
+    investigations: ['وظائف الغدة الدرقية (TSH, T3, T4)', 'CT/MRI حجاجي'],
+    initialTreatment: ['حسب السبب — حماية القرنية بمزلقات إن وُجد عدم إغلاق كامل للجفن'],
+  },
+  {
+    key: 'distortedVision',
+    title: 'تشوه الرؤية (Metamorphopsia)',
+    synonyms: ['Distorted vision', 'Wavy lines', 'Micropsia', 'Macropsia'],
+    linkedComplaintKey: null,
+    history: ['بداية مفاجئة أم تدريجية؟', 'عمر المريض؟', 'استخدام حقن Anti-VEGF سابقاً؟'],
+    redFlags: ['تشوه جديد أو متزايد عند مريض AMD معروف أو تحت متابعة حقن = يحتاج فحصاً وحقناً عاجلاً'],
+    requiredExam: ['اختبار شبكة أمسلر (استخدمي الأداة الحية بالتطبيق)', 'OCT بقعي'],
+    differentials: ['الضمور البقعي الرطب (AMD)', 'وذمة بقعية', 'غشاء ما فوق الشبكية (Epiretinal Membrane)'],
+    investigations: ['OCT بقعي عاجل'],
+    initialTreatment: ['إحالة عاجلة لحقن Anti-VEGF إن أُكِّد AMD رطب أو وذمة بقعية نشطة'],
+  },
+  {
+    key: 'visualFieldLoss',
+    title: 'فقدان الساحة البصرية المحيطية',
+    synonyms: ['Peripheral vision loss', 'Visual field defect', 'Scotoma'],
+    linkedComplaintKey: null,
+    history: ['تدريجي (جلوكوما) أم مفاجئ (وعائي/عصبي)؟', 'نمط الفقدان (جانب واحد، نصفي، مركزي)؟', 'تاريخ جلوكوما معروف؟'],
+    redFlags: ['فقدان نصفي مفاجئ (hemianopia) = يستدعي تصويراً عصبياً عاجلاً (اشتباه سكتة/ورم)'],
+    requiredExam: ['فحص الساحة البصرية بالمواجهة (confrontation)', 'ضغط العين ونسبة C/D', 'فحص قاع العين'],
+    differentials: ['جلوكوما متقدمة', 'سكتة دماغية / آفة بالمسار البصري', 'ورم بالغدة النخامية (bitemporal)', 'انفصال شبكية واسع'],
+    investigations: ['ساحة بصرية آلية (Humphrey/Octopus)', 'MRI دماغ إن اشتُبه سبب عصبي'],
+    initialTreatment: ['إن كان جلوكوما → استخدمي محرك ضغط العين المستهدف لتحديد الهدف العلاجي'],
+  },
+  {
+    key: 'contactLensProblems',
+    title: 'مشاكل العدسات اللاصقة',
+    synonyms: ['Contact lens intolerance'],
+    linkedComplaintKey: null,
+    history: ['مدة الاستخدام اليومي ونوع العدسة؟', 'ينام بالعدسات؟ (خطر أعلى للعدوى)', 'ألم أم فقط عدم راحة؟', 'نظافة وتخزين العدسات؟'],
+    redFlags: ['ألم شديد + احمرار + عدسات لاصقة = افترضي التهاب قرنية جرثومي حتى يثبت العكس، خاصة بالنوم بالعدسات'],
+    requiredExam: ['فلوريسين لاستبعاد قرحة أو تسلل قرني', 'قلب الجفن العلوي للبحث عن GPC'],
+    differentials: ['التهاب قرنية جرثومي (خطر خاص بالعدسات)', 'التهاب ملتحمة حليمي عملاق (GPC)', 'جفاف مرتبط بالعدسات', 'تحسس لمحلول التنظيف'],
+    investigations: ['مسحة وزرع فوري إن اشتُبه بقرحة قرنية'],
+    initialTreatment: ['أوقفي العدسات فوراً عند أي اشتباه بعدوى', 'راجعي وصفة Microbial Keratitis إن أُكِّد التشخيص'],
+  },
+  {
+    key: 'trauma',
+    title: 'الإصابات (رض، كيميائي، حراري)',
+    synonyms: ['Ocular trauma', 'Chemical injury', 'Thermal burn', 'Foreign body', 'Penetrating injury', 'Blunt trauma'],
+    linkedComplaintKey: null,
+    history: ['آلية الإصابة بالضبط (نوع المادة/الجسم، السرعة، الزاوية)؟', 'وقت الإصابة؟', 'استخدام نظارات واقية وقتها؟', 'أعراض فورية (فقدان رؤية، خروج سائل)؟'],
+    redFlags: ['أي اشتباه ثقب بمقلة العين = 🚫 لا تفحصي بالضغط، لا تقطّري شيء، ضعي واقٍ صلب فوراً', 'تعرض كيميائي = 🚫 الغسيل الفوري أولوية قبل أي فحص'],
+    requiredExam: ['⚠️ لا تجسّي أو تضغطي إن اشتُبه ثقب — افحصي بصرياً فقط من مسافة', 'حدة الإبصار الأولية (مهم قانونياً وإنذارياً)', 'فحص كامل بالمصباح الشقي إن استُبعد الثقب'],
+    differentials: ['ثقب مقلة العين', 'إصابة كيميائية', 'حروق حرارية', 'جسم غريب سطحي أو داخل العين', 'نزيف/انفصال شبكية رضّي', 'كسر حجاجي'],
+    investigations: ['CT مداري بدون صبغة إن اشتُبه جسم غريب داخل العين أو كسر', 'تجنبي MRI إن اشتُبه جسم معدني'],
+    initialTreatment: ['⚠️ هذي الشكوى تفعّل بروتوكولات الطوارئ مباشرة (Open Globe / Chemical Injury) — راجعيها فوراً، هذا ليس مساراً روتينياً'],
+  },
+  {
+    key: 'pediatricRedFlags',
+    title: 'علامات إنذار عند الأطفال',
+    synonyms: ['White reflex (Leukocoria)', 'Poor visual behavior', 'Crossed eyes', 'Nystagmus', 'Abnormal head posture', 'Delayed visual development'],
+    linkedComplaintKey: null,
+    history: ['العمر بالضبط؟ (يحدد التطور البصري المتوقع)', 'متى لاحظ الأهل العلامة أول مرة؟ وبأي صورة (فلاش الكاميرا غالباً يكشف Leukocoria)؟', 'تاريخ عائلي لأمراض عين وراثية أو خداج؟', 'وضعية رأس غير طبيعية متكررة؟'],
+    redFlags: ['بريق أبيض بالحدقة (Leukocoria) = طوارئ نسبية — استبعدي الورم الأرومي الشبكي (Retinoblastoma) فوراً', 'حول جديد الظهور فجأة عند طفل كبير = يستدعي تصويراً عصبياً', 'غياب سلوك بصري طبيعي بعمر يُتوقع فيه التتبع البصري'],
+    requiredExam: ['اختبار Red Reflex بكلا العينين (Bruckner test)', 'اختبار Hirschberg للحول', 'تقييم السلوك البصري حسب العمر (تتبع، تثبيت)'],
+    differentials: ['الورم الأرومي الشبكي (Leukocoria)', 'الساد الخلقي', 'الحول الخلقي أو المكتسب', 'الرأرأة الخلقية', 'اعتلال الشبكية الخداجي (ROP) إن كان خديجاً'],
+    investigations: ['إحالة عاجلة لطب عيون أطفال/أورام عيون عند أي Leukocoria — لا تؤجلي'],
+    initialTreatment: ['أي اشتباه Leukocoria أو ورم = إحالة عاجلة فورية، لا تنتظري موعداً روتينياً'],
+  },
+  {
+    key: 'postOpSymptoms',
+    title: 'أعراض بعد العمليات الجراحية',
+    synonyms: ['Pain after surgery', 'Blurred vision after surgery', 'Redness after surgery', 'Trauma after surgery'],
+    linkedComplaintKey: null,
+    history: ['نوع الجراحة وتاريخها بالضبط؟', 'شدة الألم مقارنة بالمتوقع بعد هذا النوع من الجراحة؟', 'التزام بالقطرات الموصوفة؟', 'رض أو ضغط على العين بعد الجراحة؟'],
+    redFlags: ['ألم شديد متزايد + انخفاض رؤية حاد بعد أيام من الجراحة = استبعدي التهاب باطن المقلة (Endophthalmitis) فوراً — طوارئ', 'فقدان رؤية مفاجئ بعد جراحة شبكية/زجاجية = استبعدي انفصال شبكية أو نزيف'],
+    requiredExam: ['حدة الإبصار مقارنة بآخر زيارة', 'فحص الحجرة الأمامية لخلايا/hypopyon', 'ضغط العين', 'فحص سلامة الجرح الجراحي'],
+    differentials: ['التهاب باطن المقلة (طوارئ)', 'التهاب ما بعد الجراحة الطبيعي (يتحسن بالعلاج الموصوف)', 'ارتفاع ضغط العين بعد الجراحة', 'انفصال شبكية بعد جراحة زجاجية/ساد'],
+    investigations: ['B-scan إن حُجبت الرؤية للقاع', 'زرع خلط مائي/زجاجي إن اشتُبه Endophthalmitis'],
+    initialTreatment: ['أي اشتباه Endophthalmitis = إحالة فورية لحقن مضاد حيوي داخل العين — لا تنتظري'],
+  },
+  {
+    key: 'pupilProblems',
+    title: 'مشاكل الحدقة',
+    synonyms: ['Unequal pupils', 'Large pupil', 'Small pupil', 'Poor reaction to light'],
+    linkedComplaintKey: null,
+    history: ['بداية مفاجئة أم لاحظها المريض قديماً بالصور؟', 'مصاحبة لتدلي جفن أو ازدواج أو صداع؟', 'استخدام أي قطرة أو دواء قد يوسّع الحدقة عرضاً؟', 'ألم مصاحب؟'],
+    redFlags: ['اتساع حدقة مفاجئ + تدلي جفن + ازدواج = شلل عصب ثالث مصيب للحدقة — استبعدي تمدداً وعائياً عاجلاً', 'تصغّر حدقة + تدلي جفن جزئي + قلة تعرّق بنفس الجانب = متلازمة هورنر'],
+    requiredExam: ['اختبار الضوء المتأرجح (RAPD)', 'قياس قطر الحدقتين بإضاءة وظلام', 'فحص حركة العين والجفن'],
+    differentials: ['شلل عصب ثالث (خطير مع إصابة الحدقة)', 'متلازمة هورنر', 'حدقة أدي (Adie tonic pupil)', 'أثر دوائي أو صدمة مباشرة للقزحية'],
+    investigations: ['CT/MR angiography عاجل إن اشتُبه شلل عصب ثالث مصيب للحدقة'],
+    initialTreatment: ['حسب السبب — الحالات المصحوبة بألم وتدلي جفن واتساع حدقة تُعامل كطوارئ عصبية حتى يثبت العكس'],
+  },
+];
+
+export const COMPLAINT_LIBRARY_NOTE =
+  'مُجمّعة ومُفرزة من قائمة أعراض شاملة (~100 مصطلح) إلى 21 نقطة دخول غير مكررة — كل نقطة تضم مرادفاتها الدقيقة ضمن synonyms بدل تكرارها كبطاقات منفصلة.';

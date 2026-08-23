@@ -1,0 +1,82 @@
+{
+  "id": "CRVO",
+  "label": "Central Retinal Vein Occlusion",
+  "input": {
+    "history": {
+      "age": 68,
+      "sex": "male",
+      "onset": "sudden",
+      "duration": "hours",
+      "pattern": "continuous",
+      "systemicSymptoms": [
+        "hypertension"
+      ],
+      "painCharacter": "painless",
+      "laterality": "monocular",
+      "severity": "severe",
+      "phenomena": [
+        "none"
+      ],
+      "neuroScreen": "no"
+    },
+    "exam": {
+      "va": "noImprovementPinhole",
+      "colorVision": "normal",
+      "corneaClarity": "clear",
+      "acDepthCells": "normalQuiet",
+      "lens": [
+        "negative"
+      ],
+      "macula": "normal",
+      "opticNerve": "normal",
+      "rapd": "negative",
+      "fundusGeneral": [
+        "diffuseHemorrhageVenousDilation"
+      ]
+    },
+    "pattern": {},
+    "redFlags": {},
+    "symptomFlags": {},
+    "investigationsChecked": {}
+  },
+  "confirmDiagnosisId": "crvo",
+  "expected": {
+    "recognizedPatternIds": [
+      "acutePainlessMonocular",
+      "olderVascularRiskPainless"
+    ],
+    "topLocalizationCategory": "retina-vascular",
+    "topFamilyId": "retinaVascularFamily",
+    "topDifferentialId": "crvo",
+    "topDifferentialState": "highlyCompatible",
+    "top4DifferentialIdSet": [
+      "crao",
+      "crvo",
+      "gca",
+      "retinalDetachment"
+    ],
+    "nextQuestionId": null,
+    "nextQuestionDiscriminatesCount": 0,
+    "triggeredInvestigationIds": [],
+    "topYieldInvestigationId": null,
+    "dangerousAlternativesActiveLabelsEn": [
+      "Central retinal artery occlusion (CRAO)"
+    ],
+    "confirmationStatus": "probable",
+    "managementUrgency": "urgent",
+    "managementPriorityTier": "sight-threatening",
+    "stoppingReasonHasQuestion": false,
+    "qualityMetrics": {
+      "localizationConfidence": "high",
+      "patternConfidence": "high",
+      "differentialQuality": "good",
+      "dangerousExcludedCount": 7,
+      "questionsAsked": 0,
+      "questionsAvailable": 23,
+      "stoppingReason": {
+        "ar": "لا يوجد سؤال إضافي يميّز التشخيصات النشِطة الحالية",
+        "en": "No further question would discriminate the current active diagnoses"
+      }
+    }
+  }
+}

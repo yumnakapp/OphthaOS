@@ -1,0 +1,79 @@
+{
+  "id": "Uveitis",
+  "label": "Posterior Uveitis",
+  "input": {
+    "history": {
+      "age": 30,
+      "sex": "female",
+      "onset": "subacute",
+      "duration": "weeks",
+      "pattern": "progressive",
+      "systemicSymptoms": [
+        "autoimmune"
+      ],
+      "painCharacter": "painless",
+      "laterality": "monocular",
+      "severity": "moderate",
+      "phenomena": [
+        "floaters"
+      ],
+      "neuroScreen": "no"
+    },
+    "exam": {
+      "va": "noImprovementPinhole",
+      "colorVision": "normal",
+      "corneaClarity": "clear",
+      "acDepthCells": "cellsFlare",
+      "lens": [
+        "negative"
+      ],
+      "macula": "normal",
+      "opticNerve": "normal",
+      "rapd": "negative",
+      "fundusGeneral": [
+        "vitreousHaze"
+      ]
+    },
+    "pattern": {},
+    "redFlags": {},
+    "symptomFlags": {},
+    "investigationsChecked": {}
+  },
+  "confirmDiagnosisId": "posteriorUveitis",
+  "expected": {
+    "recognizedPatternIds": [],
+    "topLocalizationCategory": "vitreous",
+    "topFamilyId": "vitreousInflammatoryFamily",
+    "topDifferentialId": "posteriorUveitis",
+    "topDifferentialState": "highlyCompatible",
+    "top4DifferentialIdSet": [
+      "compressiveOpticNeuropathy",
+      "dr_me",
+      "opticNeuritis",
+      "posteriorUveitis"
+    ],
+    "nextQuestionId": "previousOpticNeuritis",
+    "nextQuestionDiscriminatesCount": 1,
+    "triggeredInvestigationIds": [
+      "bscan"
+    ],
+    "topYieldInvestigationId": "bscan",
+    "dangerousAlternativesActiveLabelsEn": [],
+    "confirmationStatus": "confirmed",
+    "managementUrgency": "urgent",
+    "managementPriorityTier": "sight-threatening",
+    "stoppingReasonHasQuestion": true,
+    "qualityMetrics": {
+      "localizationConfidence": "high",
+      "patternConfidence": "low",
+      "differentialQuality": "good",
+      "dangerousExcludedCount": 7,
+      "questionsAsked": 0,
+      "questionsAvailable": 23,
+      "stoppingReason": {
+        "ar": "لسا فيه سؤال تمييزي متبقٍ لم يُطرح",
+        "en": "A discriminating question remains unasked"
+      }
+    }
+  }
+}

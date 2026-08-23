@@ -1,0 +1,87 @@
+{
+  "id": "CRAO",
+  "label": "Central Retinal Artery Occlusion",
+  "input": {
+    "history": {
+      "age": 65,
+      "sex": "male",
+      "onset": "sudden",
+      "duration": "minutes",
+      "pattern": "continuous",
+      "systemicSymptoms": [
+        "hypertension"
+      ],
+      "painCharacter": "painless",
+      "laterality": "monocular",
+      "severity": "noLightPerception",
+      "phenomena": [
+        "none"
+      ],
+      "neuroScreen": "no"
+    },
+    "exam": {
+      "va": "noImprovementPinhole",
+      "colorVision": "reduced",
+      "corneaClarity": "clear",
+      "acDepthCells": "normalQuiet",
+      "lens": [
+        "negative"
+      ],
+      "macula": "normal",
+      "opticNerve": "normal",
+      "rapd": "positive",
+      "fundusGeneral": [
+        "cherryRedSpot"
+      ]
+    },
+    "pattern": {},
+    "redFlags": {},
+    "symptomFlags": {},
+    "investigationsChecked": {}
+  },
+  "confirmDiagnosisId": "crao",
+  "expected": {
+    "recognizedPatternIds": [
+      "acutePainlessMonocular",
+      "olderVascularRiskPainless"
+    ],
+    "topLocalizationCategory": "retina-vascular",
+    "topFamilyId": "retinaVascularFamily",
+    "topDifferentialId": "crao",
+    "topDifferentialState": "highlyCompatible",
+    "top4DifferentialIdSet": [
+      "crao",
+      "gca",
+      "naion",
+      "retinalDetachment"
+    ],
+    "nextQuestionId": null,
+    "nextQuestionDiscriminatesCount": 0,
+    "triggeredInvestigationIds": [
+      "colorVisionTest",
+      "octA",
+      "octRnfl",
+      "visualField"
+    ],
+    "topYieldInvestigationId": "octA",
+    "dangerousAlternativesActiveLabelsEn": [
+      "Giant Cell Arteritis (GCA / AAION)"
+    ],
+    "confirmationStatus": "probable",
+    "managementUrgency": "emergency",
+    "managementPriorityTier": "life-threatening",
+    "stoppingReasonHasQuestion": false,
+    "qualityMetrics": {
+      "localizationConfidence": "high",
+      "patternConfidence": "high",
+      "differentialQuality": "good",
+      "dangerousExcludedCount": 7,
+      "questionsAsked": 0,
+      "questionsAvailable": 23,
+      "stoppingReason": {
+        "ar": "لا يوجد سؤال إضافي يميّز التشخيصات النشِطة الحالية",
+        "en": "No further question would discriminate the current active diagnoses"
+      }
+    }
+  }
+}

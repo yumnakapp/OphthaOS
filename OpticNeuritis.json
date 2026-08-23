@@ -1,0 +1,87 @@
+{
+  "id": "OpticNeuritis",
+  "label": "Optic Neuritis",
+  "input": {
+    "history": {
+      "age": 28,
+      "sex": "female",
+      "onset": "acute",
+      "duration": "days",
+      "pattern": "progressive",
+      "systemicSymptoms": [
+        "none"
+      ],
+      "painCharacter": "painful",
+      "painTrigger": [
+        "eyeMovement"
+      ],
+      "laterality": "monocular",
+      "severity": "moderate",
+      "phenomena": [
+        "none"
+      ],
+      "neuroScreen": "no"
+    },
+    "exam": {
+      "va": "noImprovementPinhole",
+      "colorVision": "reduced",
+      "corneaClarity": "clear",
+      "acDepthCells": "normalQuiet",
+      "lens": [
+        "negative"
+      ],
+      "macula": "normal",
+      "opticNerve": "normal",
+      "rapd": "positive",
+      "fundusGeneral": [
+        "negative"
+      ]
+    },
+    "pattern": {},
+    "redFlags": {},
+    "symptomFlags": {},
+    "investigationsChecked": {}
+  },
+  "confirmDiagnosisId": "opticNeuritis",
+  "expected": {
+    "recognizedPatternIds": [
+      "acutePainfulEyeMovement"
+    ],
+    "topLocalizationCategory": "optic-nerve",
+    "topFamilyId": "opticNeuropathyFamily",
+    "topDifferentialId": "opticNeuritis",
+    "topDifferentialState": "highlyCompatible",
+    "top4DifferentialIdSet": [
+      "acuteAngleClosure",
+      "dr_me",
+      "opticNeuritis",
+      "posteriorUveitis"
+    ],
+    "nextQuestionId": null,
+    "nextQuestionDiscriminatesCount": 0,
+    "triggeredInvestigationIds": [
+      "colorVisionTest",
+      "mriOrbitBrain",
+      "octRnfl",
+      "visualField"
+    ],
+    "topYieldInvestigationId": "mriOrbitBrain",
+    "dangerousAlternativesActiveLabelsEn": [],
+    "confirmationStatus": "probable",
+    "managementUrgency": "urgent",
+    "managementPriorityTier": "sight-threatening",
+    "stoppingReasonHasQuestion": false,
+    "qualityMetrics": {
+      "localizationConfidence": "high",
+      "patternConfidence": "high",
+      "differentialQuality": "good",
+      "dangerousExcludedCount": 9,
+      "questionsAsked": 0,
+      "questionsAvailable": 23,
+      "stoppingReason": {
+        "ar": "لا يوجد سؤال إضافي يميّز التشخيصات النشِطة الحالية",
+        "en": "No further question would discriminate the current active diagnoses"
+      }
+    }
+  }
+}

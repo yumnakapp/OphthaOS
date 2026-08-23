@@ -1,0 +1,92 @@
+{
+  "id": "RP",
+  "label": "Retinitis Pigmentosa",
+  "input": {
+    "history": {
+      "age": 24,
+      "sex": "male",
+      "onset": "chronic",
+      "duration": "years",
+      "pattern": "progressive",
+      "systemicSymptoms": [
+        "none"
+      ],
+      "laterality": "binocular",
+      "severity": "moderate",
+      "phenomena": [
+        "none"
+      ],
+      "neuroScreen": "no"
+    },
+    "exam": {
+      "va": "noImprovementPinhole",
+      "colorVision": "reduced",
+      "corneaClarity": "clear",
+      "acDepthCells": "normalQuiet",
+      "lens": [
+        "negative"
+      ],
+      "macula": "normal",
+      "opticNerve": "discPallor",
+      "rapd": "negative",
+      "fundusGeneral": [
+        "boneSpicules"
+      ]
+    },
+    "pattern": {
+      "nightBlindness": "yes",
+      "peripheralFieldLoss": "yes",
+      "familyHistoryRetinal": "yes"
+    },
+    "redFlags": {},
+    "symptomFlags": {},
+    "investigationsChecked": {}
+  },
+  "confirmDiagnosisId": "retinitisPigmentosa",
+  "expected": {
+    "recognizedPatternIds": [
+      "youngBilateralProgressive"
+    ],
+    "topLocalizationCategory": "retina-degenerative",
+    "topFamilyId": "inheritedRetinalDystrophy",
+    "topDifferentialId": "retinitisPigmentosa",
+    "topDifferentialState": "highlyCompatible",
+    "top4DifferentialIdSet": [
+      "compressiveOpticNeuropathy",
+      "papilledema",
+      "posteriorUveitis",
+      "retinitisPigmentosa"
+    ],
+    "nextQuestionId": "darkAdaptationDifficulty",
+    "nextQuestionDiscriminatesCount": 1,
+    "triggeredInvestigationIds": [
+      "erg",
+      "geneticCounseling",
+      "iopCctVisualFieldGlaucoma",
+      "octRnfl",
+      "visualField"
+    ],
+    "topYieldInvestigationId": "erg",
+    "dangerousAlternativesActiveLabelsEn": [
+      "Choroideremia",
+      "Cone-rod dystrophy",
+      "Stargardt disease"
+    ],
+    "confirmationStatus": "probable",
+    "managementUrgency": "routine",
+    "managementPriorityTier": "rare-important",
+    "stoppingReasonHasQuestion": true,
+    "qualityMetrics": {
+      "localizationConfidence": "high",
+      "patternConfidence": "high",
+      "differentialQuality": "good",
+      "dangerousExcludedCount": 8,
+      "questionsAsked": 3,
+      "questionsAvailable": 23,
+      "stoppingReason": {
+        "ar": "لسا فيه سؤال تمييزي متبقٍ لم يُطرح",
+        "en": "A discriminating question remains unasked"
+      }
+    }
+  }
+}

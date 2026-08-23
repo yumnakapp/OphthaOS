@@ -1,0 +1,77 @@
+{
+  "id": "DryEye",
+  "label": "Dry Eye",
+  "input": {
+    "history": {
+      "age": 35,
+      "sex": "female",
+      "onset": "intermittent",
+      "duration": "months",
+      "pattern": "fluctuating",
+      "systemicSymptoms": [
+        "none"
+      ],
+      "drynessSymptoms": "yes",
+      "laterality": "binocular",
+      "severity": "mild",
+      "phenomena": [
+        "none"
+      ],
+      "neuroScreen": "no"
+    },
+    "exam": {
+      "va": "improvesWithPinhole",
+      "colorVision": "normal",
+      "corneaClarity": "clear",
+      "acDepthCells": "normalQuiet",
+      "lens": [
+        "negative"
+      ],
+      "macula": "normal",
+      "opticNerve": "normal",
+      "rapd": "negative",
+      "fundusGeneral": [
+        "negative"
+      ],
+      "tearFilm": "unstable",
+      "fluorescein": "punctate"
+    },
+    "pattern": {},
+    "redFlags": {},
+    "symptomFlags": {},
+    "investigationsChecked": {}
+  },
+  "confirmDiagnosisId": "dryEye",
+  "expected": {
+    "recognizedPatternIds": [],
+    "topLocalizationCategory": "ocular-surface",
+    "topFamilyId": "ocularSurfaceFamily",
+    "topDifferentialId": "dryEye",
+    "topDifferentialState": "highlyCompatible",
+    "top4DifferentialIdSet": [
+      "dryEye",
+      "refractive"
+    ],
+    "nextQuestionId": null,
+    "nextQuestionDiscriminatesCount": 0,
+    "triggeredInvestigationIds": [],
+    "topYieldInvestigationId": null,
+    "dangerousAlternativesActiveLabelsEn": [],
+    "confirmationStatus": "confirmed",
+    "managementUrgency": "routine",
+    "managementPriorityTier": "common",
+    "stoppingReasonHasQuestion": false,
+    "qualityMetrics": {
+      "localizationConfidence": "high",
+      "patternConfidence": "low",
+      "differentialQuality": "good",
+      "dangerousExcludedCount": 13,
+      "questionsAsked": 0,
+      "questionsAvailable": 23,
+      "stoppingReason": {
+        "ar": "لا يوجد سؤال إضافي يميّز التشخيصات النشِطة الحالية",
+        "en": "No further question would discriminate the current active diagnoses"
+      }
+    }
+  }
+}

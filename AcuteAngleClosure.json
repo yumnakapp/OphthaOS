@@ -1,0 +1,81 @@
+{
+  "id": "AcuteAngleClosure",
+  "label": "Acute Angle Closure",
+  "input": {
+    "history": {
+      "age": 60,
+      "sex": "female",
+      "onset": "sudden",
+      "duration": "hours",
+      "pattern": "continuous",
+      "systemicSymptoms": [
+        "none"
+      ],
+      "painCharacter": "painful",
+      "laterality": "monocular",
+      "severity": "severe",
+      "phenomena": [
+        "none"
+      ],
+      "neuroScreen": "no"
+    },
+    "exam": {
+      "va": "noImprovementPinhole",
+      "colorVision": "normal",
+      "corneaClarity": "edema",
+      "acDepthCells": "shallow",
+      "lens": [
+        "negative"
+      ],
+      "macula": "normal",
+      "opticNerve": "normal",
+      "rapd": "negative",
+      "fundusGeneral": [
+        "negative"
+      ]
+    },
+    "pattern": {},
+    "redFlags": {
+      "angleClosureScreen": true
+    },
+    "symptomFlags": {
+      "glareHalos": true
+    },
+    "investigationsChecked": {}
+  },
+  "confirmDiagnosisId": "acuteAngleClosure",
+  "expected": {
+    "recognizedPatternIds": [],
+    "topLocalizationCategory": "glaucoma",
+    "topFamilyId": "glaucomaFamily",
+    "topDifferentialId": "acuteAngleClosure",
+    "topDifferentialState": "highlyCompatible",
+    "top4DifferentialIdSet": [
+      "acuteAngleClosure",
+      "crao",
+      "gca",
+      "retinalDetachment"
+    ],
+    "nextQuestionId": null,
+    "nextQuestionDiscriminatesCount": 0,
+    "triggeredInvestigationIds": [],
+    "topYieldInvestigationId": null,
+    "dangerousAlternativesActiveLabelsEn": [],
+    "confirmationStatus": "probable",
+    "managementUrgency": "emergency",
+    "managementPriorityTier": "sight-threatening",
+    "stoppingReasonHasQuestion": false,
+    "qualityMetrics": {
+      "localizationConfidence": "high",
+      "patternConfidence": "low",
+      "differentialQuality": "good",
+      "dangerousExcludedCount": 6,
+      "questionsAsked": 0,
+      "questionsAvailable": 23,
+      "stoppingReason": {
+        "ar": "لا يوجد سؤال إضافي يميّز التشخيصات النشِطة الحالية",
+        "en": "No further question would discriminate the current active diagnoses"
+      }
+    }
+  }
+}

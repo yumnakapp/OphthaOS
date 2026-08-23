@@ -1,0 +1,79 @@
+{
+  "id": "Cataract",
+  "label": "Cataract",
+  "input": {
+    "history": {
+      "age": 70,
+      "sex": "female",
+      "onset": "chronic",
+      "duration": "years",
+      "pattern": "progressive",
+      "systemicSymptoms": [
+        "none"
+      ],
+      "laterality": "binocular",
+      "severity": "moderate",
+      "phenomena": [
+        "none"
+      ],
+      "neuroScreen": "no"
+    },
+    "exam": {
+      "va": "noImprovementPinhole",
+      "colorVision": "normal",
+      "corneaClarity": "clear",
+      "acDepthCells": "normalQuiet",
+      "lens": [
+        "ns"
+      ],
+      "macula": "normal",
+      "opticNerve": "normal",
+      "rapd": "negative",
+      "fundusGeneral": [
+        "negative"
+      ]
+    },
+    "pattern": {},
+    "redFlags": {},
+    "symptomFlags": {},
+    "investigationsChecked": {}
+  },
+  "confirmDiagnosisId": "cataract",
+  "expected": {
+    "recognizedPatternIds": [],
+    "topLocalizationCategory": "lens",
+    "topFamilyId": "lensFamily",
+    "topDifferentialId": "cataract",
+    "topDifferentialState": "highlyCompatible",
+    "top4DifferentialIdSet": [
+      "amd",
+      "cataract",
+      "compressiveOpticNeuropathy",
+      "papilledema"
+    ],
+    "nextQuestionId": null,
+    "nextQuestionDiscriminatesCount": 0,
+    "triggeredInvestigationIds": [],
+    "topYieldInvestigationId": null,
+    "dangerousAlternativesActiveLabelsEn": [
+      "Age-related macular degeneration",
+      "Diabetic retinopathy / macular edema"
+    ],
+    "confirmationStatus": "probable",
+    "managementUrgency": "routine",
+    "managementPriorityTier": "common",
+    "stoppingReasonHasQuestion": false,
+    "qualityMetrics": {
+      "localizationConfidence": "high",
+      "patternConfidence": "low",
+      "differentialQuality": "good",
+      "dangerousExcludedCount": 8,
+      "questionsAsked": 0,
+      "questionsAvailable": 23,
+      "stoppingReason": {
+        "ar": "لا يوجد سؤال إضافي يميّز التشخيصات النشِطة الحالية",
+        "en": "No further question would discriminate the current active diagnoses"
+      }
+    }
+  }
+}
